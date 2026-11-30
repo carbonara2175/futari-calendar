@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7fb">
+  <meta name="description" content="ふたりの予定をひとつのカレンダーで確認できます。">
+  <title>ふたりの予定表</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="page-width brand">
+      <span class="brand-icon" aria-hidden="true"></span>
+      <h1>ふたりの予定表</h1>
+    </div>
+  </header>
+
+  <main class="page-width">
+    <section class="panel" aria-labelledby="month-heading">
+      <div class="calendar-toolbar">
+        <div class="calendar-title">
+          <p class="section-label">月間カレンダー</p>
+          <h2 id="month-heading" aria-live="polite"></h2>
+        </div>
+        <div class="month-controls" role="group" aria-label="表示する月の操作">
+          <button type="button" id="previous-month" class="control">前月</button>
+          <button type="button" id="today" class="control today-control">今日</button>
+          <button type="button" id="next-month" class="control">翌月</button>
+        </div>
+      </div>
+
+      <ul class="legend" aria-label="予定の区分">
+        <li class="owner-husband">夫</li>
+        <li class="owner-wife">妻</li>
+        <li class="owner-both">ふたり</li>
+      </ul>
+
+      <table class="calendar" aria-labelledby="month-heading">
+        <thead>
+          <tr>
+            <th scope="col" class="sunday">日</th>
+            <th scope="col">月</th>
+            <th scope="col">火</th>
+            <th scope="col">水</th>
+            <th scope="col">木</th>
+            <th scope="col">金</th>
+            <th scope="col" class="saturday">土</th>
+          </tr>
+        </thead>
+        <tbody id="calendar-days"></tbody>
+      </table>
+    </section>
+
+    <section class="panel details" aria-labelledby="selected-heading">
+      <div class="details-toolbar">
+        <div>
+          <p class="section-label">選択日の予定</p>
+          <h2 id="selected-heading"></h2>
+        </div>
+        <div class="add-action">
+          <button type="button" class="control add-button" disabled aria-describedby="add-status">＋ 予定を追加</button>
+          <p id="add-status">サンプル表示 · 予定登録は準備中</p>
+        </div>
+      </div>
+      <div id="day-agenda" aria-live="polite" aria-atomic="true"></div>
+    </section>
+  </main>
+</body>
+</html>
